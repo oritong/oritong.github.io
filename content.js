@@ -6,7 +6,7 @@ window.SITE_CONTENT = {
   profile: {
     name: "哦里冻",
     handle: "ORITONG",
-    avatar: "assets/avatar.png",
+    avatar: "assets/avatar.jpg",
     role: "Minecraft 整合包制作者 · Blophy 官方谱师",
     intro: "尝试将所有能做的做到最好，但最后总是做成一团糟……",
     introduction: [
