@@ -1,4 +1,8 @@
-(() => {
+(function startStarfield() {
+  if (document.getElementById("site-shell")?.inert) {
+    window.addEventListener("entryend", startStarfield, { once: true });
+    return;
+  }
   const canvas = document.getElementById("starfield");
   const trailCanvas = document.getElementById("star-trail");
   const context = canvas?.getContext("2d");
@@ -30,8 +34,8 @@
   };
   const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
   const palette = getComputedStyle(document.documentElement);
-  const colors = ["--color-primary", "--color-secondary", "--color-text"].map((token, index) => palette.getPropertyValue(token).trim() || ["#3ef2ff", "#c69cff", "#eef6ff"][index]);
-  const hot = palette.getPropertyValue("--color-hot").trim() || "#ff4fd8";
+  const colors = ["--color-primary", "--color-secondary", "--color-text"].map((token, index) => palette.getPropertyValue(token).trim() || ["#006d53", "#05bd8b", "#131b1c"][index]);
+  const hot = palette.getPropertyValue("--color-hot").trim() || "#57dba4";
   const sparkColors = [colors[0], colors[0], colors[1], hot, colors[2]];
   const stars = [];
   // Pointer effects: a tapered light ribbon (oldest point first), loose sparks and click rings.
@@ -279,10 +283,9 @@
     core.addColorStop(0, "transparent");
     core.addColorStop(0.6, colors[0]);
     core.addColorStop(1, colors[2]);
-    // Outer haze, coloured body, then a white-hot filament.
-    layer(s => s * 9, sweep, 0.14);
-    layer(s => s * 3.2, sweep, 0.45);
-    layer(s => s * 1.1, core, 0.95);
+    layer(s => s * 4, sweep, 0.12);
+    layer(s => s * 1.8, sweep, 0.45);
+    layer(s => s * 0.7, core, 0.8);
     const headLife = Math.max(0, 1 - head.age / SETTINGS.ribbonLifetime);
     const glow = trailContext.createRadialGradient(head.x, head.y, 0, head.x, head.y, 16);
     glow.addColorStop(0, colors[2]);
@@ -407,7 +410,7 @@
     clearTrails();
     meteors.length = 0;
     meteorDelay = random(1.5, 3);
-    document.documentElement.classList.toggle("motion-paused", paused || document.hidden);
+    document.documentElement.classList.toggle("motion-paused", !motionEnabled || motionPreference.matches || document.hidden);
     const allowed = !motionPreference.matches;
     toggle?.setAttribute("aria-pressed", String(allowed && motionEnabled));
     trailToggle?.setAttribute("aria-pressed", String(allowed && trailEnabled));

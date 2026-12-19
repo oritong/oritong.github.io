@@ -1,10 +1,11 @@
 /* Optional browser checks. Only text, DOM and behavior: image/external requests are blocked. */
 const assert = require('node:assert/strict');
+const { isDeepStrictEqual } = require('node:util');
 const fs = require('node:fs/promises');
 const path = require('node:path');
 const { createServer } = require('../scripts/serve.cjs');
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
-const routes = ['#/home', '#/profile', '#/projects', '#/projects/site-archive', '#/projects/diamond-continent-plus', '#/resources', '#/wiki', '#/wiki/site-archive/overview', '#/wiki/site-archive/structure', '#/wiki/site-archive/maintenance', '#/wiki/site-archive/deploy', '#/wiki/diamond-continent-plus/translation-method', '#/wiki/diamond-continent-plus/workflow', '#/gallery', '#/search/Minecraft'];
+const routes = ['#/home', '#/profile', '#/projects', '#/projects/site-archive', '#/projects/diamond-continent-plus', '#/resources', '#/wiki', '#/wiki/site-archive/overview', '#/wiki/site-archive/structure', '#/wiki/site-archive/maintenance', '#/wiki/site-archive/deploy', '#/wiki/diamond-continent-plus/translation-method', '#/wiki/diamond-continent-plus/superflatcore', '#/wiki/diamond-continent-plus/workflow', '#/gallery', '#/search/Minecraft'];
 const widths = [320, 360, 390, 639, 640, 760, 761, 959, 960, 1100, 1440];
 
 (async () => {
@@ -43,16 +44,86 @@ const widths = [320, 360, 390, 639, 640, 760, 761, 959, 960, 1100, 1440];
       if (new URL(route.request().url()).hostname !== '127.0.0.1' || route.request().resourceType() === 'image') { report.expectedBlockedRequests++; return route.abort(); }
       return route.continue();
     });
+    context.on('page', tab => {
+      tab.on('pageerror', error => report.errors.push(error.message));
+      tab.on('console', message => { if (message.type() === 'error' && !message.text().includes('net::ERR_FAILED')) report.errors.push(message.text()); });
+    });
     const page = await context.newPage();
-    page.on('pageerror', error => report.errors.push(error.message));
-    page.on('console', message => { if (message.type() === 'error' && !message.text().includes('net::ERR_FAILED')) report.errors.push(message.text()); });
     const go = async hash => {
       await page.evaluate(value => { location.hash = value; }, hash);
       await page.waitForFunction(value => location.hash === value, hash);
       await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
     };
     const check = (name, result) => { report.interactions.push({ name, passed: Boolean(result) }); assert.ok(result, name); };
+    const siteReady = tab => tab.evaluate(() => {
+      const shell = document.getElementById('site-shell');
+      return !shell.inert && !document.querySelector('#lobby, .entry-scan') &&
+        getComputedStyle(shell).transform === 'none' && getComputedStyle(document.body).overflow !== 'hidden';
+    });
     await page.goto(base, { waitUntil: 'domcontentloaded' });
+    check('first visit animates the live page', await page.locator('#site-shell').evaluate(el => el.inert && !el.querySelector('iframe') && !!document.getElementById('ribbon')));
+    await page.waitForSelector('body[data-phase="check"]', { state: 'attached', timeout: 10000 });
+    await page.waitForSelector('#lobby', { state: 'detached', timeout: 10000 });
+    check('automatic entry restores scrolling and controls', await siteReady(page));
+    await go('#/projects');
+    await go('#/home');
+    check('returning home does not replay the entry', await siteReady(page));
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    check('refresh stays in the same session', await siteReady(page));
+
+    const wikiTab = await context.newPage();
+    const section = '#/wiki/diamond-continent-plus/translation-method?section=client-scripts';
+    await wikiTab.setViewportSize({ width: 390, height: 844 });
+    await wikiTab.goto(base + '/' + section);
+    check('independent tab gets its own entry', await wikiTab.locator('#lobby').count() === 1);
+    await wikiTab.locator('#pause').click();
+    await wikiTab.waitForTimeout(1700);
+    check('pause holds automatic entry', await wikiTab.locator('#pause').getAttribute('aria-pressed') === 'true' && await wikiTab.locator('body').getAttribute('data-phase') === 'wait');
+    for (const [width, height] of [[360, 480], [540, 720], [720, 720], [390, 844]]) {
+      await wikiTab.setViewportSize({ width, height });
+      const controlsClear = await wikiTab.locator('#lobby').evaluate(lobby => {
+        const bounds = selector => lobby.querySelector(selector).getBoundingClientRect();
+        return bounds('.file').bottom <= Math.min(bounds('#pause').top, bounds('#skip-entry').top);
+      });
+      check('entry controls clear of profile at ' + width + 'x' + height, controlsClear);
+    }
+    await wikiTab.locator('#skip-entry').click();
+    await wikiTab.waitForFunction(() => document.activeElement.id === 'client-scripts');
+    check('skip restores the requested Wiki section', wikiTab.url().endsWith(section) && await siteReady(wikiTab));
+    await wikiTab.reload();
+    check('skipping counts as a visit', await siteReady(wikiTab));
+    await wikiTab.close();
+
+    const projectTab = await context.newPage();
+    await projectTab.goto(base + '/#/projects/site-archive', { waitUntil: 'domcontentloaded' });
+    check('project deep link starts with entry', await projectTab.locator('#lobby').count() === 1);
+    await projectTab.reload({ waitUntil: 'domcontentloaded' });
+    check('mid-entry refresh preserves the project without replay', await siteReady(projectTab) && await projectTab.locator('h1').textContent() === '个人档案站');
+    await projectTab.close();
+
+    const quietTab = await context.newPage();
+    await quietTab.emulateMedia({ reducedMotion: 'reduce' });
+    await quietTab.goto(base);
+    check('reduced motion bypasses the entry', await siteReady(quietTab));
+    await quietTab.close();
+
+    const privateTab = await context.newPage();
+    await privateTab.addInitScript(() => Object.defineProperty(window, 'sessionStorage', { get() { throw new DOMException('Blocked', 'SecurityError'); } }));
+    await privateTab.goto(base);
+    check('unavailable session storage keeps the site usable', await siteReady(privateTab) && await privateTab.locator('#home-title').count() === 1);
+    await privateTab.close();
+
+    const demo = await context.newPage();
+    await demo.goto(base + '/docs/entry-motion.html');
+    await demo.keyboard.press('Escape');
+    await demo.locator('#again').click();
+    check('standalone preview replays without a nested entry', await demo.locator('body').getAttribute('data-phase') === 'fold' && await demo.frameLocator('#site').locator('#lobby').count() === 0);
+    await demo.goto(base);
+    check('preview leaves the first site visit untouched', await demo.locator('#lobby').count() === 1);
+    await demo.keyboard.press('Escape');
+    check('Escape skips the entry immediately', await siteReady(demo));
+    await demo.close();
+
     check('background animation defaults to on', await page.locator('#motion-toggle').getAttribute('aria-pressed') === 'true');
     await page.waitForFunction(() => window.effectCheck.meteorStrokes > 0, null, { timeout: 6000 });
     check('random meteor renders without pointer movement', true);
@@ -61,6 +132,15 @@ const widths = [320, 360, 390, 639, 640, 760, 761, 959, 960, 1100, 1440];
       return section && !section.textContent.includes('喜欢充满了童话和梦想的世界') && !section.textContent.includes('— 哦里冻');
     }));
     check('featured project fills its row', await page.locator('.featured-layout').evaluate(el => Math.abs(el.getBoundingClientRect().width - el.querySelector('.project-card').getBoundingClientRect().width) < 1));
+    const plate = page.locator('.specimen');
+    check('hero starts with the voxel illustration', await plate.getAttribute('src') === 'assets/voxel.webp');
+    await page.getByRole('button', { name: '下一幅插图' }).click();
+    check('next hero illustration', await plate.getAttribute('src') === 'assets/rhythm.webp');
+    await page.getByRole('button', { name: '上一幅插图' }).press('Enter');
+    await page.keyboard.press('Enter');
+    check('hero wraps using keyboard controls', await plate.getAttribute('src') === 'assets/archive.webp' && await page.locator('.figure-count b').textContent() === '03');
+    await page.getByRole('button', { name: '向下浏览首页内容' }).click();
+    check('home scroll link moves focus below the hero', await page.locator('.home-grid').evaluate(el => el === document.activeElement));
     for (const width of widths) {
       await page.setViewportSize({ width, height: 900 });
       for (const route of routes) {
@@ -100,6 +180,9 @@ const widths = [320, 360, 390, 639, 640, 760, 761, 959, 960, 1100, 1440];
     await page.waitForFunction(() => document.activeElement.id === 'client-scripts');
     check('article anchor is shareable', page.url().endsWith('?section=client-scripts'));
     await page.locator('.article-pagination a').click();
+    await page.waitForURL('**/superflatcore');
+    check('core mod article follows translation guide', await page.locator('h1').textContent() === 'SuperFlatCore');
+    await page.locator('.article-pagination [data-direction="next"]').click();
     await page.waitForURL('**/workflow');
     check('next article works', await page.locator('h1').textContent() === '流程梳理');
     await page.evaluate(() => { location.hash = '#/wiki/diamond-continent-plus/overview'; });
@@ -109,16 +192,23 @@ const widths = [320, 360, 390, 639, 640, 760, 761, 959, 960, 1100, 1440];
       await go(hash); check('recovery: ' + hash, (await page.locator('h1').textContent()).includes('还没有'));
     }
     await go('#/resources');
-    await page.getByRole('button', { name: '效率工具' }).click();
-    check('filter matches data', await page.locator('.resource-row').count() === 2);
+    const resources = await page.evaluate(() => window.SITE_CONTENT.resources);
+    const toolIndex = resources.findIndex(item => item.name === '数据包生成器');
+    assert.notEqual(toolIndex, -1, 'test bookmark must exist');
+    const tool = resources[toolIndex];
+    const tools = resources.filter(item => item.category === tool.category).map(item => item.name);
+    await page.locator(`[data-filter="${tool.category}"]`).click();
+    const filtered = () => page.locator('.resource-row strong').allTextContents();
+    check('filter matches data', tools.length < resources.length && isDeepStrictEqual(await filtered(), tools));
     await page.reload({ waitUntil: 'domcontentloaded' });
-    check('filter survives refresh', await page.locator('.resource-row').count() === 2);
-    await page.locator('#site-search').fill('Regex101');
+    check('filter survives refresh', isDeepStrictEqual(await filtered(), tools));
+    await page.locator('#site-search').fill(tool.name);
     await page.locator('#site-search').press('ArrowDown');
     check('search keyboard suggestions', await page.evaluate(() => document.activeElement.classList.contains('search-result-row')));
     await page.keyboard.press('Enter');
-    await page.waitForFunction(() => document.activeElement.id === 'resource-12');
-    check('search locates exact resource', page.url().endsWith('/resources/resource-12'));
+    const target = 'resource-' + (toolIndex + 1);
+    await page.waitForFunction(id => document.activeElement.id === id, target);
+    check('search locates exact resource', page.url().endsWith('/resources/' + target));
     await page.locator('#site-search').fill('kubejs//assets');
     await page.locator('#site-search').press('Enter');
     await page.waitForFunction(() => document.querySelector('h1').textContent.includes('kubejs//assets'));
@@ -127,8 +217,10 @@ const widths = [320, 360, 390, 639, 640, 760, 761, 959, 960, 1100, 1440];
     await page.locator('.search-result-row').first().click();
     await page.waitForFunction(() => document.activeElement.id === 'artwork-1');
     check('search locates exact artwork', page.url().endsWith('/gallery/artwork-1'));
-    check('gallery references retained', await page.locator('.gallery-image-frame img').count() === 5);
-    check('artist links retained', await page.locator('.gallery-artist-link').count() === 5);
+    const artworks = await page.evaluate(() => window.SITE_CONTENT.gallery.artworks);
+    check('gallery references retained', await page.locator('.gallery-image-frame img').count() === artworks.length);
+    check('artist links retained', await page.locator('.gallery-credits > .gallery-artist-link').count() === artworks.filter(item => item.artistUrl).length);
+    check('co-owner links retained', await page.locator('.gallery-co-owner a').count() === artworks.filter(item => item.coOwnerUrl).length);
     await go('#/profile');
     // Mock only the clipboard to avoid replacing the user's system clipboard on reruns.
     await page.evaluate(() => { window.testClipboard = ''; Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: async text => { window.testClipboard = text; } } }); });

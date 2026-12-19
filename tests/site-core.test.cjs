@@ -53,7 +53,9 @@ test('projects without Wiki remain valid', () => {
 });
 test('resource and gallery search targets identify exact records', () => {
   const index = core.searchIndex(data);
-  assert.equal(core.search(index, 'Regex101')[0].href, '#/resources/resource-12');
+  for (const [i, resource] of data.resources.entries()) {
+    assert.ok(core.search(index, resource.name).some(result => result.href === '#/resources/resource-' + (i + 1)));
+  }
   assert.equal(core.search(index, '横插')[0].href, '#/gallery/artwork-1');
   assert.equal(core.search(index, '     ').length, 0);
 });

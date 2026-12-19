@@ -26,12 +26,89 @@
     "#/wiki/site-archive/maintenance",
     "#/wiki/site-archive/deploy",
     "#/wiki/diamond-continent-plus/translation-method",
+    "#/wiki/diamond-continent-plus/superflatcore",
     "#/wiki/diamond-continent-plus/workflow",
     "#/gallery",
     "#/search/Minecraft"
   ],
-  "layoutChecks": 165,
+  "layoutChecks": 176,
   "interactions": [
+    {
+      "name": "first visit animates the live page",
+      "passed": true
+    },
+    {
+      "name": "automatic entry restores scrolling and controls",
+      "passed": true
+    },
+    {
+      "name": "returning home does not replay the entry",
+      "passed": true
+    },
+    {
+      "name": "refresh stays in the same session",
+      "passed": true
+    },
+    {
+      "name": "independent tab gets its own entry",
+      "passed": true
+    },
+    {
+      "name": "pause holds automatic entry",
+      "passed": true
+    },
+    {
+      "name": "entry controls clear of profile at 360x480",
+      "passed": true
+    },
+    {
+      "name": "entry controls clear of profile at 540x720",
+      "passed": true
+    },
+    {
+      "name": "entry controls clear of profile at 720x720",
+      "passed": true
+    },
+    {
+      "name": "entry controls clear of profile at 390x844",
+      "passed": true
+    },
+    {
+      "name": "skip restores the requested Wiki section",
+      "passed": true
+    },
+    {
+      "name": "skipping counts as a visit",
+      "passed": true
+    },
+    {
+      "name": "project deep link starts with entry",
+      "passed": true
+    },
+    {
+      "name": "mid-entry refresh preserves the project without replay",
+      "passed": true
+    },
+    {
+      "name": "reduced motion bypasses the entry",
+      "passed": true
+    },
+    {
+      "name": "unavailable session storage keeps the site usable",
+      "passed": true
+    },
+    {
+      "name": "standalone preview replays without a nested entry",
+      "passed": true
+    },
+    {
+      "name": "preview leaves the first site visit untouched",
+      "passed": true
+    },
+    {
+      "name": "Escape skips the entry immediately",
+      "passed": true
+    },
     {
       "name": "background animation defaults to on",
       "passed": true
@@ -46,6 +123,22 @@
     },
     {
       "name": "featured project fills its row",
+      "passed": true
+    },
+    {
+      "name": "hero starts with the voxel illustration",
+      "passed": true
+    },
+    {
+      "name": "next hero illustration",
+      "passed": true
+    },
+    {
+      "name": "hero wraps using keyboard controls",
+      "passed": true
+    },
+    {
+      "name": "home scroll link moves focus below the hero",
       "passed": true
     },
     {
@@ -82,6 +175,10 @@
     },
     {
       "name": "article anchor is shareable",
+      "passed": true
+    },
+    {
+      "name": "core mod article follows translation guide",
       "passed": true
     },
     {
@@ -138,6 +235,10 @@
     },
     {
       "name": "artist links retained",
+      "passed": true
+    },
+    {
+      "name": "co-owner links retained",
       "passed": true
     },
     {
@@ -206,7 +307,7 @@
     }
   ],
   "errors": [],
-  "expectedBlockedRequests": 97,
-  "browser": "154.0.4258.37",
+  "expectedBlockedRequests": 213,
+  "browser": "159.0.8154.108",
   "passed": true
 }
