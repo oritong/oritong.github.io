@@ -291,6 +291,82 @@ window.SITE_CONTENT = {
           ]
         }
       ]
+    },
+    {
+      id: "choco-mocha",
+      name: "Choco Mocha",
+      kind: "Minecraft 模组",
+      year: "2026",
+      summary: "Choco Mocha 多重许可协议：源代码、游戏内资源、宣传素材与整合包分发规则。",
+      tags: ["Minecraft", "MIT", "CC BY-NC 4.0"],
+      pages: [
+        {
+          id: "multi-license",
+          title: "Choco Mocha Multi-License",
+          section: "01",
+          category: "许可协议",
+          description: "版权所有 © 2026 oritong。中文在前，英文在后；各组成部分分别适用以下独立许可条款。",
+          body: [],
+          blocks: [
+            { type: "heading", id: "zh-cn", text: "中文版 · Choco Mocha 多重许可协议（Choco Mocha Multi-License）" },
+            { type: "paragraph", text: "**版权所有 © 2026 oritong**" },
+            { type: "paragraph", text: "本项目针对不同组成部分分别适用以下独立的许可条款：" },
+            { type: "subheading", id: "zh-source-code", text: "第一条 源代码 —— MIT 许可协议（MIT License）" },
+            { type: "paragraph", text: "**适用范围**：本项目的全部源代码文件（包括但不限于 `.java`、`.kt` 及构建脚本文件）。" },
+            { type: "paragraph", text: "特此免费授予任何获得本源代码及相关文档文件（以下简称“本软件”）副本的个人，无限制地处置本软件的权利，包括但不限于使用、复制、修改、合并、发布、分发、再许可及/或销售本软件副本的权利，并允许获得本软件的人员在符合下列条件的前提下享有上述权利：" },
+            { type: "paragraph", text: "上述版权声明及本许可声明须完整包含在本软件的所有副本或实质性组成部分中。" },
+            { type: "paragraph", text: "**【免责声明】本软件按“现状”（\"AS IS\"）提供，不附带任何明示或默示的担保，包括但不限于对适销性、特定用途适用性及不侵权的担保。在任何情况下，无论因合同、侵权或其他行为引起，作者或版权持有人均不对因本软件、使用本软件或与本软件相关的其他交易而产生的任何索赔、损害赔偿或其他责任承担法律责任。**" },
+            { type: "subheading", id: "zh-assets", text: "第二条 游戏内纹理与资源 —— CC BY-NC 4.0 许可协议" },
+            { type: "paragraph", text: "**适用范围**：位于本模组 `assets` 目录下的全部游戏内纹理、像素画、模型及其他资源文件（不包括第三条所述之宣传美术作品）。" },
+            { type: "paragraph", text: "本部分内容采用 **知识共享“署名-非商业性使用 4.0 国际”许可协议（CC BY-NC 4.0）** 进行授权：" },
+            { type: "link", text: "https://creativecommons.org/licenses/by-nc/4.0/", url: "https://creativecommons.org/licenses/by-nc/4.0/" },
+            { type: "list", items: [
+              "**署名（Attribution）**：您必须以适当方式注明原作者为 **oritong**。",
+              "**非商业性使用（NonCommercial）**：您不得将本部分资源用于任何商业目的。",
+              "**整合包特别豁免条款（Modpack Exception）**：本协议明确允许将本模组（及其内置的游戏内纹理与资源）收录于任何整合包中——无论该整合包托管于 CurseForge、非 CurseForge 的第三方整合包网站或平台，抑或通过直接方式分发——均不视为违反“非商业性使用”条款（即使相关托管平台提供标准的创作者激励收益）。**本豁免条款的生效严格以该整合包完全遵守第四条“网盘分发禁令”为前提条件。**"
+            ] },
+            { type: "subheading", id: "zh-promotional-media", text: "第三条 封面艺术、标识及宣传媒体 —— 保留所有权利（严禁使用）" },
+            { type: "paragraph", text: "**适用范围**：本模组的图标/徽标（Logo）、封面图、横幅图、3D 渲染图、角色及兽设（Fursona）美术作品，以及项目页面上的全部宣传媒体素材。" },
+            { type: "paragraph", text: "**保留所有权利（All Rights Reserved）。版权所有 © 2026 oritong。**" },
+            { type: "paragraph", text: "未经作者事先明确书面许可，严禁任何个人或组织对上述任何封面艺术、标识或宣传渲染图进行复制、下载、二次分发、编辑、描改、重新上传、用于其他项目，或将其用于任何人工智能（AI）模型训练。" },
+            { type: "subheading", id: "zh-distribution", text: "第四条 编译成品（.jar）及整合包分发规则" },
+            { type: "paragraph", text: "**适用范围**：本模组官方发布的编译成品文件（`.jar`，内含上述游戏内资源）。" },
+            { type: "list", items: [
+              "**整合包收录（CurseForge 及非 CurseForge 平台）**：允许将本模组收录于托管在 CurseForge 或任何其他非 CurseForge 整合包网站/平台（例如 Modrinth、Technic、FTB、GitHub 等）的整合包中。",
+              "**直接分发（附严格条件）**：允许将未经修改的官方 `.jar` 文件直接打包内置于整合包中进行分发，但**严格前提为：该整合包不得上传、托管或通过任何云存储或网盘服务进行分发**（包括但不限于 Google Drive、Mega、MediaFire、百度网盘、夸克网盘、123云盘等）——原因无他，仅因作者强烈反感网盘分发方式。任何违反本条规定的行为，将导致本分发许可（包括第二条所述之“整合包特别豁免条款”）**自动且立即终止**。",
+              "**独立二次上传（禁止）**：未经作者许可，严禁将本模组作为独立文件重新上传至其他任何网站或平台。"
+            ] },
+            { type: "heading", id: "en", text: "English · Choco Mocha Multi-License" },
+            { type: "paragraph", text: "Copyright (c) 2026 oritong" },
+            { type: "paragraph", text: "This project uses separate licenses for different components:" },
+            { type: "subheading", id: "en-source-code", text: "1. SOURCE CODE — MIT License" },
+            { type: "paragraph", text: "Applies to all source code files (e.g., `.java`, `.kt`, build scripts)." },
+            { type: "paragraph", text: "Permission is hereby granted, free of charge, to any person obtaining a copy of the source code and associated documentation files (the \"Software\"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:" },
+            { type: "paragraph", text: "The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software." },
+            { type: "paragraph", text: "THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE." },
+            { type: "subheading", id: "en-assets", text: "2. IN-GAME TEXTURES & ASSETS — CC BY-NC 4.0" },
+            { type: "paragraph", text: "Applies to all in-game textures, pixel art, models, and asset files located under the mod's `assets` directory (excluding promotional artwork in Section 3)." },
+            { type: "paragraph", text: "Licensed under the Creative Commons Attribution-NonCommercial 4.0 International License (CC BY-NC 4.0):" },
+            { type: "link", text: "https://creativecommons.org/licenses/by-nc/4.0/", url: "https://creativecommons.org/licenses/by-nc/4.0/" },
+            { type: "list", items: [
+              "Attribution: You must give appropriate credit to oritong.",
+              "NonCommercial: You may NOT use these assets for commercial purposes.",
+              "Modpack Exception: Including this mod (and its bundled in-game textures and assets) in ANY modpack — whether hosted on CurseForge, non-CurseForge modpack websites/platforms, or distributed directly — is explicitly permitted and will NOT be treated as a violation of the NonCommercial clause (even if the hosting platform provides standard creator rewards), STRICTLY PROVIDED THAT the modpack complies with the cloud-drive prohibition in Section 4."
+            ] },
+            { type: "subheading", id: "en-promotional-media", text: "3. COVER ART, LOGO & PROMOTIONAL MEDIA — All Rights Reserved (PROHIBITED)" },
+            { type: "paragraph", text: "Applies to the mod icon/logo, cover images, banners, 3D renders, character/ fursona artwork, and all promotional media on project pages." },
+            { type: "paragraph", text: "All Rights Reserved. Copyright (c) 2026 oritong." },
+            { type: "paragraph", text: "You may NOT copy, download, redistribute, edit, trace, re-upload, use in other projects, or use for AI training any cover art, logo, or promotional renders without explicit prior written permission from the author." },
+            { type: "subheading", id: "en-distribution", text: "4. COMPILED .JAR & MODPACK DISTRIBUTION RULES" },
+            { type: "paragraph", text: "Applies to the official compiled `.jar` releases of this mod (which bundle the assets above):" },
+            { type: "list", items: [
+              "Modpacks (CurseForge & Non-CurseForge): You may include this mod in modpacks hosted on CurseForge or any other non-CurseForge modpack websites/platforms (e.g., Modrinth, Technic, FTB, GitHub, etc.).",
+              "Direct Distribution (Strictly Conditional): You may directly bundle the unmodified `.jar` file inside a modpack for distribution, STRICTLY PROVIDED THAT the modpack is NOT uploaded to, hosted on, or distributed through any cloud storage or file-hosting drive (including, but not limited to, Google Drive, Mega, MediaFire, Baidu Netdisk, Quark Netdisk, 123Pan, etc.) — simply because the author strongly hates cloud drives. Any violation automatically and immediately terminates this permission (including the Modpack Exception in Section 2).",
+              "Standalone Re-uploads: Re-uploading this mod as a standalone file to other websites or platforms without permission is prohibited."
+            ] }
+          ]
+        }
+      ]
     }
   ],
   participations: [],

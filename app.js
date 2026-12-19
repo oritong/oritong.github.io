@@ -89,6 +89,7 @@
     if (block.type === 'subheading') return `<h3 id="${id}" tabindex="-1">${e(block.text)}</h3>`;
     if (block.type === 'callout') return `<aside class="wiki-callout"><strong>${e(block.title || '注意')}</strong><p>${inline(block.text)}</p></aside>`;
     if (block.type === 'code') return `<div class="code-block"><div><span>${e(block.caption || block.language || '代码')}</span><button type="button" data-copy-code="code-${index}" aria-label="复制此段代码">复制</button></div><pre tabindex="0" aria-label="${e(block.caption || '代码片段')}"><code id="code-${index}">${e(block.text)}</code></pre></div>`;
+    if (block.type === 'link') return `<p><a href="${e(safeUrl(block.url))}" ${external}>${e(block.text || block.url)}</a></p>`;
     if (block.type === 'list') { const tag = block.ordered ? 'ol' : 'ul'; return `<${tag}>${(block.items || []).map(item => `<li>${inline(item)}</li>`).join('')}</${tag}>`; }
     if (block.type === 'table') return `<div class="table-scroll" tabindex="0" role="region" aria-label="${e(block.caption || '资料表格')}"><table>${block.caption ? `<caption>${e(block.caption)}</caption>` : ''}<thead><tr>${(block.headers || []).map(text => `<th scope="col">${e(text)}</th>`).join('')}</tr></thead><tbody>${(block.rows || []).map(row => `<tr>${row.map(text => `<td>${inline(text)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
     return `<p>${inline(block.text || '')}</p>`;
