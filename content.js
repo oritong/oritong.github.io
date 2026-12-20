@@ -57,10 +57,10 @@ window.SITE_CONTENT = {
       kind: "个人项目",
       status: "持续维护",
       year: "2026",
-      summary: "将个人介绍、常用资源、项目记录和 Wiki 收在一个轻量的静态站点里。",
+      summary: "放个人介绍、常用资源、项目记录和 Wiki 的静态站点。",
       tags: ["HTML", "CSS", "JavaScript", "GitHub Pages"],
       role: "设计与开发",
-      outcome: "一个无需构建工具、可直接发布到 GitHub Pages 的个人知识入口。",
+      outcome: "无需构建步骤，直接托管在 GitHub Pages。",
       pages: [
         // Wiki 文档已拆分为独立文件，见 wiki/site-archive/
       ]
@@ -71,11 +71,10 @@ window.SITE_CONTENT = {
       kind: "Minecraft 整合包",
       status: "Wiki 整理中",
       year: "—",
-      summary: "整理核心模组功能、语言文件翻译说明与游玩流程。",
+      summary: "自制 Minecraft 整合包，记录核心模组说明、翻译方法与游玩流程。",
       tags: ["Minecraft", "整合包", "汉化"],
       role: "整合包制作与资料整理",
-      outcome: "把整合包相关说明整理成便于查阅的 Wiki。",
-      description: "一个 Minecraft 整合包。在这里整理核心模组功能、翻译说明与游玩流程。",
+      outcome: "整理了整合包的翻译指南与 SuperFlatCore 模组文档。",
       wikiTheme: "plain",
       pages: [
         // Wiki 文档已拆分为独立文件，见 wiki/diamond-continent-plus/
@@ -86,7 +85,7 @@ window.SITE_CONTENT = {
       name: "Choco Mocha",
       kind: "Minecraft 模组通用文档",
       year: "2026",
-      summary: "收录 Choco Mocha 系列模组的通用文档与许可说明，供旗下各模组共同适用。",
+      summary: "Choco Mocha 系列模组共用的文档与许可协议。",
       tags: ["Minecraft", "MIT", "CC BY-NC 4.0"],
       pages: [
         // Wiki 文档已拆分为独立文件，见 wiki/choco-mocha/
@@ -96,7 +95,7 @@ window.SITE_CONTENT = {
   participations: [],
   gallery: {
     title: "个人图库",
-    description: "这里收录了我的形象约稿，记录不同画师笔下的我。感谢每一位画师的创作。",
+    description: "这里放的是我的形象约稿，感谢各位画师。",
     rightsNotice: "所有稿件均禁止投喂 AI。未经许可，请勿转载、商用或挪作他用。",
     artworks: [
       { image: "assets/gallery/mountain-peak.jpg", title: "横插", artist: "鰹ノえぼシ", artistUrl: "https://www.eboshi-official.com/", alt: "鰹ノえぼシ绘制的横版插画" },

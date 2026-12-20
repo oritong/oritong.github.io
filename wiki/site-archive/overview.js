@@ -3,7 +3,7 @@ window.registerWikiPage("site-archive", {
   "title": "项目概览",
   "section": "01",
   "body": [
-    "这是一个纯静态的个人档案站点，包含个人介绍、资源索引、项目目录与 Wiki 页面。",
-    "页面使用原生 HTML、CSS 和 JavaScript 构建，不依赖后端服务；内容集中在 content.js，方便日常维护。"
+    "纯静态个人站，包含个人介绍、常用资源、项目目录、图库和 Wiki。",
+    "使用原生 HTML、CSS 和 JavaScript，不需要后端或构建步骤。站点资料放在 content.js，Wiki 文章单独拆分在 wiki/ 目录下。"
   ]
 });
