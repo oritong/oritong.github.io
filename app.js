@@ -51,10 +51,10 @@
   }
   function projectCard(project, level = 2) {
     const diamond = project.id === 'diamond-continent-plus';
-    const archive = project.id === 'site-archive';
-    return `<article class="project-card${diamond || archive ? ' illustrated-project' : ''}">
+    const choco = project.id === 'choco-mocha';
+    return `<article class="project-card${diamond || choco ? ' illustrated-project' : ''}">
       ${diamond ? '<img class="project-art" src="assets/terrain.webp" alt="" width="1024" height="820" draggable="false">' : ''}
-      ${archive ? '<img class="project-art archive-art" src="assets/archive.webp" alt="" width="1200" height="1200" draggable="false">' : ''}
+      ${choco ? '<img class="project-art archive-art" src="assets/archive.webp" alt="" width="1200" height="1200" draggable="false">' : ''}
       <div class="project-card-meta">
         ${icon(diamond ? 'cube' : 'site')}
         <span>${e(project.kind)}</span>
@@ -171,8 +171,8 @@
       ${sectionHeading('IN PROGRESS', '正在维护')}
       <ul class="now-list">${current.map((project, i) => `<li>
         <a href="${e(projectHref(project))}"><span>${serial(i + 1)}</span>
-          <strong>${e(project.name)}</strong><small>${e(project.role)}</small>
-          <span class="status">${e(project.status)}</span>${icon('diagonal')}
+          <strong>${e(project.name)}</strong>${project.role ? `<small>${e(project.role)}</small>` : ''}
+          ${project.status ? `<span class="status">${e(project.status)}</span>` : ''}${icon('diagonal')}
         </a></li>`).join('')}
       </ul>
     </section>` : ''}`;

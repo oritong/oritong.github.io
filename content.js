@@ -1,7 +1,7 @@
 window.SITE_CONTENT = {
   home: {
     featuredProjects: ["diamond-continent-plus"],
-    currentProjects: ["diamond-continent-plus", "site-archive"]
+    currentProjects: ["diamond-continent-plus", "choco-mocha"]
   },
   profile: {
     name: "哦里冻",
@@ -52,17 +52,16 @@ window.SITE_CONTENT = {
   ],
   projects: [
     {
-      id: "site-archive",
-      name: "个人档案站",
-      kind: "个人项目",
+      id: "choco-mocha",
+      name: "Choco Mocha",
+      kind: "Minecraft 模组通用文档",
       status: "持续维护",
       year: "2026",
-      summary: "放个人介绍、常用资源、项目记录和 Wiki 的静态站点。",
-      tags: ["HTML", "CSS", "JavaScript", "GitHub Pages"],
-      role: "设计与开发",
-      outcome: "无需构建步骤，直接托管在 GitHub Pages。",
+      summary: "Choco Mocha 系列模组共用的文档与许可协议。",
+      tags: ["Minecraft", "MIT", "CC BY-NC 4.0"],
+      role: "模组开发与维护",
       pages: [
-        // Wiki 文档已拆分为独立文件，见 wiki/site-archive/
+        // Wiki 文档已拆分为独立文件，见 wiki/choco-mocha/
       ]
     },
     {
@@ -78,17 +77,6 @@ window.SITE_CONTENT = {
       wikiTheme: "plain",
       pages: [
         // Wiki 文档已拆分为独立文件，见 wiki/diamond-continent-plus/
-      ]
-    },
-    {
-      id: "choco-mocha",
-      name: "Choco Mocha",
-      kind: "Minecraft 模组通用文档",
-      year: "2026",
-      summary: "Choco Mocha 系列模组共用的文档与许可协议。",
-      tags: ["Minecraft", "MIT", "CC BY-NC 4.0"],
-      pages: [
-        // Wiki 文档已拆分为独立文件，见 wiki/choco-mocha/
       ]
     }
   ],

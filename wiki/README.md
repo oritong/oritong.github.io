@@ -5,17 +5,12 @@
 ```text
 wiki/
 ├── register.js                              # 将单篇文章注册到 window.SITE_CONTENT 对应项目
-├── site-archive/                            # 个人档案站
-│   ├── overview.js
-│   ├── structure.js
-│   ├── maintenance.js
-│   └── deploy.js
-├── diamond-continent-plus/                  # 钻石大陆加豪版
-│   ├── translation-method.js
-│   ├── superflatcore.js
-│   └── workflow.js
-└── choco-mocha/                             # Choco Mocha 通用文档
-    └── multi-license.js
+├── choco-mocha/                             # Choco Mocha 通用文档
+│   └── multi-license.js
+└── diamond-continent-plus/                  # 钻石大陆加豪版
+    ├── translation-method.js
+    ├── superflatcore.js
+    └── workflow.js
 ```
 
 ## 为什么使用 `.js` 而不是 `.json` / `.md`

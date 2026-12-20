@@ -5,7 +5,7 @@ const fs = require('node:fs/promises');
 const path = require('node:path');
 const { createServer } = require('../scripts/serve.cjs');
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
-const routes = ['#/home', '#/profile', '#/projects', '#/projects/site-archive', '#/projects/diamond-continent-plus', '#/resources', '#/wiki', '#/wiki/site-archive/overview', '#/wiki/site-archive/structure', '#/wiki/site-archive/maintenance', '#/wiki/site-archive/deploy', '#/wiki/diamond-continent-plus/translation-method', '#/wiki/diamond-continent-plus/superflatcore', '#/wiki/diamond-continent-plus/workflow', '#/gallery', '#/search/Minecraft'];
+const routes = ['#/home', '#/profile', '#/projects', '#/projects/choco-mocha', '#/projects/diamond-continent-plus', '#/resources', '#/wiki', '#/wiki/choco-mocha/multi-license', '#/wiki/diamond-continent-plus/translation-method', '#/wiki/diamond-continent-plus/superflatcore', '#/wiki/diamond-continent-plus/workflow', '#/gallery', '#/search/Minecraft'];
 const widths = [320, 360, 390, 639, 640, 760, 761, 959, 960, 1100, 1440];
 
 (async () => {
@@ -95,10 +95,10 @@ const widths = [320, 360, 390, 639, 640, 760, 761, 959, 960, 1100, 1440];
     await wikiTab.close();
 
     const projectTab = await context.newPage();
-    await projectTab.goto(base + '/#/projects/site-archive', { waitUntil: 'domcontentloaded' });
+    await projectTab.goto(base + '/#/projects/choco-mocha', { waitUntil: 'domcontentloaded' });
     check('project deep link starts with entry', await projectTab.locator('#lobby').count() === 1);
     await projectTab.reload({ waitUntil: 'domcontentloaded' });
-    check('mid-entry refresh preserves the project without replay', await siteReady(projectTab) && await projectTab.locator('h1').textContent() === '个人档案站');
+    check('mid-entry refresh preserves the project without replay', await siteReady(projectTab) && await projectTab.locator('h1').textContent() === 'Choco Mocha');
     await projectTab.close();
 
     const quietTab = await context.newPage();
@@ -188,7 +188,7 @@ const widths = [320, 360, 390, 639, 640, 760, 761, 959, 960, 1100, 1440];
     await page.evaluate(() => { location.hash = '#/wiki/diamond-continent-plus/overview'; });
     await page.waitForURL('**/translation-method');
     check('legacy Wiki alias remains functional', await page.locator('h1').textContent() === '如何将整合包翻译为不同语言');
-    for (const hash of ['#/wiki/missing/overview', '#/wiki/site-archive/missing', '#/search/%', '#/missing']) {
+    for (const hash of ['#/wiki/missing/overview', '#/wiki/choco-mocha/missing', '#/search/%', '#/missing']) {
       await go(hash); check('recovery: ' + hash, (await page.locator('h1').textContent()).includes('还没有'));
     }
     await go('#/resources');

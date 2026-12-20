@@ -43,7 +43,7 @@ test('legacy generated overview maps only to its own project', () => {
 });
 test('unknown project and article never fall back to unrelated content', () => {
   assert.equal(core.resolveWiki(data, core.parseRoute('#/wiki/missing/overview')).error, 'project');
-  assert.equal(core.resolveWiki(data, core.parseRoute('#/wiki/site-archive/missing')).error, 'article');
+  assert.equal(core.resolveWiki(data, core.parseRoute('#/wiki/choco-mocha/missing')).error, 'article');
 });
 test('malformed and extra route segments have recovery states', () => {
   for (const hash of ['#/search/%', '#/wiki/%E0%A4%A', '#/unknown', '#/home/extra', '#/projects/a/b', '#/constructor']) {
