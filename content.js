@@ -227,7 +227,7 @@ window.SITE_CONTENT = {
           description: "版权所有 © 2026 oritong。中文在前，英文在后；各组成部分分别适用以下独立许可条款。",
           body: [],
           blocks: [
-            { type: "heading", id: "zh-cn", text: "中文版 · Choco Mocha 多重许可协议（Choco Mocha Multi-License）" },
+            { type: "heading", id: "zh-cn", text: "中文版 · 可可摩卡多重许可协议（Choco Mocha Multi-License）" },
             { type: "paragraph", text: "**版本**：v1.0 | **生效日期**：2026-12-20" },
             { type: "paragraph", text: "**版权所有 © 2026 oritong**" },
             { type: "paragraph", text: "本项目针对不同组成部分分别适用以下独立的许可条款：" },
@@ -275,9 +275,17 @@ window.SITE_CONTENT = {
               "**获授权的保留所有权利（ARR）内容**：经原作者书面授权纳入的闭源/ARR 代码或素材，仍严格保留原作者全部权利，禁止任何第三方提取或二次使用。"
             ] },
             { type: "paragraph", text: "**清单与冲突处理**：具体涉及的第三方组件及协议覆盖说明，均以对应项目 `README.md` 中的声明为准。若本协议与第三方强制性原始协议存在冲突，就该受影响部分而言，以原协议的强制条款为准。" },
-            { type: "subheading", id: "zh-community", text: "第六条 魔改、衍生生态与社区贡献" },
+            { type: "subheading", id: "zh-community", text: "第六条 魔改、模组移植与社区贡献" },
             { type: "list", items: [
-              "**魔改、数据包、附属模组与重绘资源包**：本项目明确欢迎并允许玩家及创作者制作和分发针对本模组的独立数据包（Datapacks）、魔改脚本（如 KubeJS、CraftTweaker 等）、兼容或扩展类附属模组（Addons），以及不包含本模组原始贴图的独立重绘资源包（若资源包内修改并二次分发了本模组原始纹理，则须遵守第二条 CC BY-NC 4.0 协议）。",
+              "**魔改、数据包、附属模组与重绘资源包**：本项目明确欢迎并允许玩家及创作者制作和分发针对本模组的独立数据包（Datapacks）、魔改脚本（如 KubeJS、CraftTweaker 等）、兼容或扩展类附属模组（Addons），以及不包含本模组原始贴图的独立重绘资源包（若资源包内修改并二次分发了本模组原始纹理，则须遵守第二条 CC BY-NC 4.0 协议）。"
+            ] },
+            { type: "paragraph", text: "**模组移植规则（Porting）**：" },
+            { type: "list", items: [
+              "**超期未更或停更后的自由移植**：若作者连续**六（6）个月以上**未对某模组进行更新，或作者已明确表示无后续维护意愿，任何人均可直接接手移植该模组（可连同其源码、数据文件及第二条所述游戏内资源一并移植发布，但不包含第三条所述的封面、标识及兽设宣传图）。",
+              "**维护期内的向前移植**：若距离该模组最近一次更新未满六（6）个月且作者未声明放弃维护，如需进行**向前移植**（移植至更新的 Minecraft 版本），请先发送邮件至 **oritong@outlook.com** 联系作者取得同意。",
+              "**强制沿用本协议**：无论属于上述何种移植情形，移植版本在公开分发时**必须继续完整适用《可可摩卡多重许可协议》**，保留原作者（oritong）的原始署名与项目链接，并继续遵守本协议的全部限制条款（如第四条网盘禁令、第三条宣传图禁令，以及第五条涉及的 GPL 等特殊协议规则）。"
+            ] },
+            { type: "list", items: [
               "**社区贡献（Pull Requests）**：任何个人或组织向本项目官方仓库提交代码修复、功能改进或本地化翻译等贡献（PR），即视为同意将其提交的内容按照本协议对应条款公开授权与分发（源代码与数据文件适用第一条或第五条，翻译与美术资源适用第二条）。"
             ] },
             { type: "subheading", id: "zh-general", text: "第七条 效力说明、版本适用与联系方式" },
@@ -286,6 +294,9 @@ window.SITE_CONTENT = {
               "**语言效力说明**：如本协议中英文版本在措辞或理解上存在任何差异，以英文版本为准。",
               "**其他特殊问题与联系**：如有任何其他特殊授权需求、未尽事宜或协议相关疑问，请发送邮件至 **oritong@outlook.com** 联系作者。"
             ] },
+            { type: "subheading", id: "zh-special", text: "第八条 特别条款 —— 混蛋条款（Don't Be a Jerk）" },
+            { type: "paragraph", text: "**如果你是个混蛋，本协议所涵盖的全部模组对你一律视为“保留所有权利（All Rights Reserved, ARR）”。**" },
+            { type: "paragraph", text: "凡存在恶意骚扰作者或社区成员、公然触犯本协议红线、盗用或倒卖模组、冒充原创、恶意抹黑，或其他公认的“混蛋行为”者，本协议中由作者授予的一切豁免、整合包分发许可、移植许可及其他便利条款对其**自动且立即全部失效**；在法律允许的最大范围内，相关模组对其一律按 ARR 处理，作者保留追究其一切法律责任的权利。" },
             { type: "heading", id: "en", text: "English · Choco Mocha Multi-License" },
             { type: "paragraph", text: "Choco Mocha Multi-License (v1.0 — Effective Date: 2026-12-20)" },
             { type: "paragraph", text: "Copyright (c) 2026 oritong" },
@@ -334,9 +345,17 @@ window.SITE_CONTENT = {
               "Licensed All-Rights-Reserved (ARR) Content: Third-party ARR code or assets included with written permission remain strictly ARR and may not be extracted or reused by others."
             ] },
             { type: "paragraph", text: "Documentation & Precedence: Specific third-party components and applicable license overrides are listed in each project's `README.md`. In the event of a conflict, mandatory terms of the applicable third-party license prevail for the affected portion." },
-            { type: "subheading", id: "en-community", text: "6. COMMUNITY ECOSYSTEM & CONTRIBUTIONS" },
+            { type: "subheading", id: "en-community", text: "6. COMMUNITY ECOSYSTEM, PORTING & CONTRIBUTIONS" },
             { type: "list", items: [
-              "Modpack Tweaks, Datapacks, Addons & Resource Packs: Creating and distributing independent datapacks, configuration scripts (e.g., KubeJS, CraftTweaker), compatibility/extension addons, and original resource packs is explicitly welcomed. Resource packs that modify or redistribute this mod's original textures must comply with Section 2 (CC BY-NC 4.0).",
+              "Modpack Tweaks, Datapacks, Addons & Resource Packs: Creating and distributing independent datapacks, configuration scripts (e.g., KubeJS, CraftTweaker), compatibility/extension addons, and original resource packs is explicitly welcomed. Resource packs that modify or redistribute this mod's original textures must comply with Section 2 (CC BY-NC 4.0)."
+            ] },
+            { type: "paragraph", text: "Mod Porting Rules:" },
+            { type: "list", items: [
+              "Porting After Inactivity or Discontinuation: If the author has not updated a mod for more than six (6) consecutive months, or has explicitly stated no intention to continue maintaining it, anyone may directly port and publish that mod (including its source code, data files, and Section 2 in-game assets, but EXCLUDING Section 3 cover art, logos, and promotional/fursona artwork).",
+              "Forward Porting Within the Active Period: If fewer than six (6) months have elapsed since the last update and the mod is still actively maintained, you must email oritong@outlook.com to obtain permission before forward-porting it to newer Minecraft versions.",
+              "Mandatory License Continuity: Under all porting circumstances, any ported release MUST continue to be distributed under the full Choco Mocha Multi-License, retain clear credit and links to the original author (oritong), and comply with all restrictions herein (including Sections 3, 4, and any applicable Section 5 overrides such as GPL)."
+            ] },
+            { type: "list", items: [
               "Community Contributions (Pull Requests): By submitting any pull request (code, data, translations, or other contributions) to this project's official repository, you agree to license your contribution under the applicable sections of this License (Section 1 or Section 5 for code and data; Section 2 for translations and assets)."
             ] },
             { type: "subheading", id: "en-general", text: "7. VERSIONING, LANGUAGE PRECEDENCE & CONTACT" },
@@ -344,7 +363,10 @@ window.SITE_CONTENT = {
               "Version Applicability: If the online version of this License is updated in the future, the terms applicable to a specific release are governed by the `LICENSE` file bundled inside that release's official `.jar` archive.",
               "Language Precedence: In the event of any discrepancy between the English and Chinese versions of this License, the English version shall prevail.",
               "Contact & Special Inquiries: For any other special licensing requests, permissions, or questions not covered above, please email the author at: oritong@outlook.com"
-            ] }
+            ] },
+            { type: "subheading", id: "en-special", text: "8. SPECIAL CLAUSE — \"Don't Be a Jerk\" (ARR Override)" },
+            { type: "paragraph", text: "If you are an asshole, all mods covered by this License are strictly All Rights Reserved (ARR) to you." },
+            { type: "paragraph", text: "For anyone engaging in harassment, malicious defamation, theft, unauthorized resale, impersonation, blatant violation of this License, or other universally recognized jerk behavior, all additional permissions, modpack exceptions, porting permissions, and privileges granted by the author under this License are automatically and immediately revoked. To the fullest extent permitted by law, all covered mods are treated as All Rights Reserved (ARR) for such parties, and the author reserves all rights to take legal action." }
           ]
         }
       ]
