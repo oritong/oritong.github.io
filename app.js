@@ -189,7 +189,7 @@
   }
 
   function inline(text) {
-    return e(text).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+    return e(text).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>');
   }
   function renderBlock(block, index) {
     const id = e(block.id || `section-${index + 1}`);

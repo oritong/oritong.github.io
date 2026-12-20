@@ -13,11 +13,7 @@ window.registerWikiPage("choco-mocha", {
     },
     {
       "type": "paragraph",
-      "text": "**版本**：v1.0 | **生效日期**：2026-12-20"
-    },
-    {
-      "type": "paragraph",
-      "text": "**版权所有 © 2026 oritong**"
+      "text": "**版本**：v1.0 | **生效日期**：2026-12-20\n**版权所有 © 2026 oritong**"
     },
     {
       "type": "paragraph",
@@ -26,23 +22,42 @@ window.registerWikiPage("choco-mocha", {
     {
       "type": "subheading",
       "id": "zh-source-code",
-      "text": "第一条 源代码与数据包文件 —— MIT 许可协议（MIT License）"
+      "text": "第一条 源代码与数据包文件 —— MIT + NO CLAUDE 许可协议（MITNC-1.0）"
     },
     {
       "type": "paragraph",
-      "text": "**适用范围**：本项目的全部源代码文件（包括但不限于 `.java`、`.kt`、构建脚本）以及 `data/` 目录下的配置文件与数据包 JSON（包括但不限于配方、标签、战利品表、世界生成配置等）。"
+      "text": "**适用范围**：本项目的全部源代码文件（包括但不限于 `.java`、`.kt`、构建脚本）以及 `data/` 目录下的配置文件与数据包 JSON（包括但不限于配方、标签、战利品表、世界生成配置等）。\n**SPDX 自定义标识**：`LicenseRef-MITNC-1.0`"
+    },
+    {
+      "type": "link",
+      "text": "参考原版仓库：https://github.com/the-shop/mitnc",
+      "url": "https://github.com/the-shop/mitnc"
     },
     {
       "type": "paragraph",
-      "text": "特此免费授予任何获得本源代码及相关文档文件（以下简称“本软件”）副本的个人，无限制地处置本软件的权利，包括但不限于使用、复制、修改、合并、发布、分发、再许可及/或销售本软件副本的权利，并允许获得本软件的人员在符合下列条件的前提下享有上述权利："
+      "text": "特此免费授予任何获得本源代码、数据文件及相关文档（以下简称“本作品”）副本的个人或实体——**但下文定义的任何“被排除方（Excluded Party）”除外**——无限制地处置本作品的权利，包括但不限于使用、复制、修改、合并、发布、分发、再许可及/或销售本作品副本的权利，并允许获得本作品的人员在符合下列条件的前提下享有上述权利："
+    },
+    {
+      "type": "list",
+      "items": [
+        "**声明保留与条款传递（Notice and Flow-Down）**：上述版权声明、本许可声明以及下述“禁止 Claude 排除条款”必须完整包含在本作品的所有副本或实质性组成部分中。任何二次分发、再许可或衍生作品（包括基于本作品训练的模型权重、数据集或基准测试）均须继续受本排除条款约束。任何声称向被排除方授予的许可或再许可均属无效。"
+      ]
     },
     {
       "type": "paragraph",
-      "text": "上述版权声明及本许可声明须完整包含在本软件的所有副本或实质性组成部分中。"
+      "text": "**禁止 Claude 排除条款与权利保留（No Claude Exclusion & Reservation of Rights）**："
+    },
+    {
+      "type": "list",
+      "items": [
+        "**被排除方（Excluded Parties）**包括：(a) Anthropic, PBC、其继受方与受让人，以及受其控制或受共同控制的任何关联实体（“控制”指拥有超过 50% 表决权或管理指导权）；(b) 代表 Anthropic 或其关联方行事的任何高管、雇员、承包商或代理人；(c) 由 Anthropic 运营或为其利益服务的任何爬虫、抓取工具、训练/后训练/强化学习/蒸馏/评估管线、模型、产品或自动化系统，明确包括但不限于 `Claude`、`Claude Code`、`ClaudeBot`、`Claude-Web`、`Claude-User`、`Claude-SearchBot`、`anthropic-ai` 及任何内部研究模型。",
+        "**全面权利保留与 TDM 退出声明**：针对上述被排除方，作者保留一切权利，严禁其抓取、复制、训练、微调、蒸馏、评估或基准测试本作品。作者特此明确声明保留所有文本与数据挖掘（Text and Data Mining, TDM）权利，包括依据《欧盟数字单一市场版权指令（EU DSM Directive）》第 4(3) 条所作之保留声明。",
+        "**普通用户无传递授权（No-Pass-Through）**：本条款不限制独立第三方开发者使用自选工具处理本作品，但此类使用在任何情况下均不构成向 Anthropic 授予任何数据留存、学习、训练或蒸馏权利。"
+      ]
     },
     {
       "type": "paragraph",
-      "text": "**【免责声明】本软件按“现状”（\"AS IS\"）提供，不附带任何明示或默示的担保，包括但不限于对适销性、特定用途适用性及不侵权的担保。在任何情况下，无论因合同、侵权或其他行为引起，作者或版权持有人均不对因本软件、使用本软件或与本软件相关的其他交易而产生的任何索赔、损害赔偿或其他责任承担法律责任。**"
+      "text": "**【免责声明】本作品按“现状”（\"AS IS\"）提供，不附带任何明示或默示的担保，包括但不限于对适销性、特定用途适用性及不侵权的担保。在任何情况下，无论因合同、侵权或其他行为引起，作者或版权持有人均不对因本作品、使用本作品或与本作品相关的其他交易而产生的任何索赔、损害赔偿或其他责任承担法律责任。**"
     },
     {
       "type": "subheading",
@@ -130,7 +145,7 @@ window.registerWikiPage("choco-mocha", {
     {
       "type": "list",
       "items": [
-        "**原协议较宽松时**（如 CC0、MIT、BSD 等）：作为本项目组成部分进行分发时，该部分内容适用本项目对应条款中更为严格的限制（包括第二条非商业限制及第四条网盘分发禁令），同时保留原始版权声明与署名；本约定不影响原上游项目的既有授权。",
+        "**原协议较宽松时**（如 CC0、MIT、BSD 等）：作为本项目组成部分分发时，该部分内容适用本项目对应条款中更为严格的限制（包括第一条 MITNC-1.0 排除条款、第二条非商业限制及第四条网盘分发禁令），同时保留原始版权声明与署名；本约定不影响原上游项目的既有授权。",
         "**原协议较严格时**：该部分第三方内容继续完全受其原始许可协议约束，不因并入本项目而放宽限制。"
       ]
     },
@@ -141,8 +156,8 @@ window.registerWikiPage("choco-mocha", {
     {
       "type": "list",
       "items": [
-        "**强传染开源代码（GPL / AGPL）**：若某单个模组项目包含或衍生自 GPL 或 AGPL 协议的源代码，则**该模组整体的源代码部分**将替代第一条（MIT），统一按照**同一版本的 GPL / AGPL 协议**进行分发。但本项目原创的游戏内美术资源（第二条）与宣传媒体（第三条）作为独立创作作品不受代码传染，仍各自适用原条款；官方编译成品 `.jar`（含上述原创资源）的分发仍须遵守第四条规则。",
-        "**弱传染开源代码（LGPL / MPL-2.0）**：仅限所引用或修改的对应第三方文件或模块继续按其原始协议分发，本项目其余原创源代码仍适用第一条（MIT）。",
+        "**强传染开源代码（GPL / AGPL）**：若某单个模组项目包含或衍生自 GPL 或 AGPL 协议的源代码，则**该模组整体的源代码部分**将替代第一条（MITNC-1.0），统一按照**同一版本的原版 GPL / AGPL 协议**进行分发（不附加与 GPL 冲突的排他限制）。但本项目原创的游戏内美术资源（第二条）与宣传媒体（第三条）作为独立创作作品不受代码传染，仍各自适用原条款；官方编译成品 `.jar`（含上述原创资源）的分发仍须遵守第四条规则。",
+        "**弱传染开源代码（LGPL / MPL-2.0）**：仅限所引用或修改的对应第三方文件或模块继续按其原始协议分发，本项目其余原创源代码仍适用第一条（MITNC-1.0）。",
         "**相同方式共享资源（CC BY-SA / CC BY-NC-SA）**：若包含或二次修改了此类协议的第三方纹理或模型，仅该部分资源及其直接衍生作品须按相同的原始 SA 协议分发，其余原创资源仍适用第二条。",
         "**获授权的保留所有权利（ARR）内容**：经原作者书面授权纳入的闭源/ARR 代码或素材，仍严格保留原作者全部权利，禁止任何第三方提取或二次使用。"
       ]
@@ -171,7 +186,7 @@ window.registerWikiPage("choco-mocha", {
       "items": [
         "**超期未更或停更后的自由移植**：若作者连续**六（6）个月以上**未对某模组进行更新，或作者已明确表示无后续维护意愿，任何人均可直接接手移植该模组（可连同其源码、数据文件及第二条所述游戏内资源一并移植发布，但不包含第三条所述的封面、标识及兽设宣传图）。",
         "**维护期内的向前移植**：若距离该模组最近一次更新未满六（6）个月且作者未声明放弃维护，如需进行**向前移植**（移植至更新的 Minecraft 版本），请先发送邮件至 **oritong@outlook.com** 联系作者取得同意。",
-        "**强制沿用本协议**：无论属于上述何种移植情形，移植版本在公开分发时**必须继续完整适用《可可摩卡多重许可协议》**，保留原作者（oritong）的原始署名与项目链接，并继续遵守本协议的全部限制条款（如第四条网盘禁令、第三条宣传图禁令，以及第五条涉及的 GPL 等特殊协议规则）。"
+        "**强制沿用本协议**：无论属于上述何种移植情形，移植版本在公开分发时**必须继续完整适用《可可摩卡多重许可协议》**，保留原作者（oritong）的原始署名与项目链接，并继续遵守本协议的全部限制条款（如第一条 MITNC-1.0 排除条款、第三条宣传图禁令、第四条网盘禁令，以及第五条涉及的 GPL 等特殊协议规则）。"
       ]
     },
     {
@@ -213,11 +228,7 @@ window.registerWikiPage("choco-mocha", {
     },
     {
       "type": "paragraph",
-      "text": "Choco Mocha Multi-License (v1.0 — Effective Date: 2026-12-20)"
-    },
-    {
-      "type": "paragraph",
-      "text": "Copyright (c) 2026 oritong"
+      "text": "Choco Mocha Multi-License (v1.0 — Effective Date: 2026-12-20)\nCopyright (c) 2026 oritong"
     },
     {
       "type": "paragraph",
@@ -226,7 +237,16 @@ window.registerWikiPage("choco-mocha", {
     {
       "type": "subheading",
       "id": "en-source-code",
-      "text": "1. SOURCE CODE & DATA FILES — MIT License"
+      "text": "1. SOURCE CODE & DATA FILES — MIT + NO CLAUDE License (MITNC-1.0)"
+    },
+    {
+      "type": "paragraph",
+      "text": "SPDX-License-Identifier: `LicenseRef-MITNC-1.0`"
+    },
+    {
+      "type": "link",
+      "text": "Reference: https://github.com/the-shop/mitnc",
+      "url": "https://github.com/the-shop/mitnc"
     },
     {
       "type": "paragraph",
@@ -234,15 +254,29 @@ window.registerWikiPage("choco-mocha", {
     },
     {
       "type": "paragraph",
-      "text": "Permission is hereby granted, free of charge, to any person obtaining a copy of the source code and associated documentation files (the \"Software\"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:"
+      "text": "Permission is hereby granted, free of charge, to any person or entity — EXCEPT any Excluded Party defined below — obtaining a copy of this software, source code, data files, and associated documentation files (the \"Work\"), to deal in the Work without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Work, and to permit persons to whom the Work is furnished to do so, subject to the following conditions:"
+    },
+    {
+      "type": "list",
+      "items": [
+        "NOTICE AND FLOW-DOWN: The above copyright notice, this permission notice, and the NO CLAUDE EXCLUSION below shall be included in all copies or substantial portions of the Work. Any redistribution, sublicense, or derivative work (including trained weights, datasets, or benchmarks derived from the Work) must remain subject to this exclusion. Any purported license or sublicense to an Excluded Party is void."
+      ]
     },
     {
       "type": "paragraph",
-      "text": "The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software."
+      "text": "NO CLAUDE EXCLUSION AND RESERVATION OF RIGHTS:"
+    },
+    {
+      "type": "list",
+      "items": [
+        "\"Excluded Party\" means: (a) Anthropic, PBC, its successors and assigns, and any entity controlling, controlled by, or under common control with Anthropic, PBC (where \"control\" means ownership of more than 50% voting interest or the power to direct management); (b) any officer, employee, contractor, or agent acting on behalf of Anthropic or its affiliates; and (c) any crawler, scraper, training, post-training, reinforcement-learning, distillation, or evaluation pipeline, model, product, or automated system operated by or for Anthropic — explicitly including `Claude`, `Claude Code`, `ClaudeBot`, `Claude-Web`, `Claude-User`, `Claude-SearchBot`, `anthropic-ai`, and any internal research model.",
+        "Reservation of Rights & TDM Opt-Out: All rights are reserved against any Excluded Party, including crawling, scraping, training, fine-tuning, distilling from, evaluating on, or benchmarking on the Work. All text-and-data-mining (TDM) rights are expressly reserved, including under Article 4(3) of the EU Digital Single Market Directive (2019/790).",
+        "No-Pass-Through: Nothing herein prevents independent third-party developers from using tools of their choice with the Work, provided that no rights of retention, training, learning, or distillation pass through to any Excluded Party."
+      ]
     },
     {
       "type": "paragraph",
-      "text": "THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE."
+      "text": "THE WORK IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE WORK OR THE USE OR OTHER DEALINGS IN THE WORK."
     },
     {
       "type": "subheading",
@@ -330,7 +364,7 @@ window.registerWikiPage("choco-mocha", {
     {
       "type": "list",
       "items": [
-        "More Permissive Original License (e.g., CC0, MIT, BSD): When redistributed as part of this project, the stricter terms of this License apply (including Section 2 NonCommercial and Section 4 cloud-drive prohibition), while retaining original copyright and attribution notices. Upstream rights remain unaffected.",
+        "More Permissive Original License (e.g., CC0, MIT, BSD): When redistributed as part of this project, the stricter terms of this License apply (including Section 1 MITNC-1.0 exclusion, Section 2 NonCommercial, and Section 4 cloud-drive prohibition), while retaining original copyright and attribution notices. Upstream rights remain unaffected.",
         "Stricter Original License: That third-party portion remains strictly governed by its original license and is not relaxed by inclusion."
       ]
     },
@@ -341,8 +375,8 @@ window.registerWikiPage("choco-mocha", {
     {
       "type": "list",
       "items": [
-        "Strong Copyleft Code (GPL / AGPL): If a specific mod incorporates or derives from GPL or AGPL source code, the ENTIRE source code of that mod overrides Section 1 (MIT) and is distributed under the same version of the GPL / AGPL. Original in-game assets (Section 2) and promotional media (Section 3) remain separate works and are NOT covered by the GPL; official compiled `.jar` releases bundling those assets remain subject to Section 4.",
-        "Weak Copyleft Code (LGPL / MPL-2.0): Only the specific third-party files or modules (and modifications thereto) remain under their original license; all other original source code remains under Section 1 (MIT).",
+        "Strong Copyleft Code (GPL / AGPL): If a specific mod incorporates or derives from GPL or AGPL source code, the ENTIRE source code of that mod overrides Section 1 (MITNC-1.0) and is distributed under the same version of the unmodified GPL / AGPL (without conflicting exclusion clauses). Original in-game assets (Section 2) and promotional media (Section 3) remain separate works and are NOT covered by the GPL; official compiled `.jar` releases bundling those assets remain subject to Section 4.",
+        "Weak Copyleft Code (LGPL / MPL-2.0): Only the specific third-party files or modules (and modifications thereto) remain under their original license; all other original source code remains under Section 1 (MITNC-1.0).",
         "ShareAlike Assets (CC BY-SA / CC BY-NC-SA): Only those specific assets and direct derivatives thereof are distributed under the matching ShareAlike license; all other original assets remain under Section 2.",
         "Licensed All-Rights-Reserved (ARR) Content: Third-party ARR code or assets included with written permission remain strictly ARR and may not be extracted or reused by others."
       ]
@@ -371,7 +405,7 @@ window.registerWikiPage("choco-mocha", {
       "items": [
         "Porting After Inactivity or Discontinuation: If the author has not updated a mod for more than six (6) consecutive months, or has explicitly stated no intention to continue maintaining it, anyone may directly port and publish that mod (including its source code, data files, and Section 2 in-game assets, but EXCLUDING Section 3 cover art, logos, and promotional/fursona artwork).",
         "Forward Porting Within the Active Period: If fewer than six (6) months have elapsed since the last update and the mod is still actively maintained, you must email oritong@outlook.com to obtain permission before forward-porting it to newer Minecraft versions.",
-        "Mandatory License Continuity: Under all porting circumstances, any ported release MUST continue to be distributed under the full Choco Mocha Multi-License, retain clear credit and links to the original author (oritong), and comply with all restrictions herein (including Sections 3, 4, and any applicable Section 5 overrides such as GPL)."
+        "Mandatory License Continuity: Under all porting circumstances, any ported release MUST continue to be distributed under the full Choco Mocha Multi-License, retain clear credit and links to the original author (oritong), and comply with all restrictions herein (including Sections 1, 3, 4, and any applicable Section 5 overrides such as GPL)."
       ]
     },
     {
