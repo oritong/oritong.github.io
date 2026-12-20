@@ -214,9 +214,9 @@ window.SITE_CONTENT = {
     {
       id: "choco-mocha",
       name: "Choco Mocha",
-      kind: "Minecraft 模组",
+      kind: "Minecraft 模组通用文档",
       year: "2026",
-      summary: "Choco Mocha 多重许可协议：源代码、游戏内资源、宣传素材与整合包分发规则。",
+      summary: "收录 Choco Mocha 系列模组的通用文档与许可说明，供旗下各模组共同适用。",
       tags: ["Minecraft", "MIT", "CC BY-NC 4.0"],
       pages: [
         {
@@ -224,7 +224,7 @@ window.SITE_CONTENT = {
           title: "Choco Mocha Multi-License",
           section: "01",
           category: "许可协议",
-          description: "版权所有 © 2026 oritong。中文在前，英文在后；各组成部分分别适用以下独立许可条款。",
+          description: "可可摩卡多重许可协议 v1.0（2026-12-20 生效），适用于 Choco Mocha 系列模组。页面包含中英文版本，如有差异以英文版为准。",
           body: [],
           blocks: [
             { type: "heading", id: "zh-cn", text: "中文版 · 可可摩卡多重许可协议（Choco Mocha Multi-License）" },
