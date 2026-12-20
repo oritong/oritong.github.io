@@ -42,7 +42,7 @@ window.SITE_CONTENT = {
     { name: "种子查询（仅原版）", category: "工具：", description: "Chunkbase 种子地图，可查原版地形、群系和结构位置。", url: "https://www.chunkbase.com/apps/seed-map", mark: "S" },
     { name: "在线格式转换", category: "工具：", description: "Online-Convert 音频工具，在线转换常见音频格式。", url: "https://audio.online-convert.com/", mark: "音" },
     { name: "CurseForge", category: "网站：", description: "Minecraft 模组、整合包和资源包下载平台（cf）。", url: "https://www.curseforge.com/minecraft", mark: "CF" },
-    { name: "Modrinth", category: "网站：", description: "清爽好用的 Minecraft 模组与整合包平台（mr）。", url: "https://modrinth.com/discover/mods", mark: "MR" },
+    { name: "Modrinth", category: "网站：", description: "Minecraft 模组与整合包平台（mr）。个人不喜欢用，可可摩卡系列模组不会上传至此。", url: "https://modrinth.com/discover/mods", mark: "MR" },
     { name: "GitHub", category: "网站：", description: "代码托管与开源项目平台，查源码和提 Issue 用。", url: "https://github.com/", mark: "GH" },
     { name: "MC 百科", category: "网站：", description: "中文 Minecraft 模组与整合包资料站（mcmod）。", url: "https://www.mcmod.cn/", mark: "MC" },
     { name: "DeepSeek", category: "网站：", description: "DeepSeek 在线对话工具（ds）。", url: "https://chat.deepseek.com/", mark: "DS" },
