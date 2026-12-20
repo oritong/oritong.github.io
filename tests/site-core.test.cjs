@@ -4,11 +4,30 @@ const fs = require('node:fs');
 const vm = require('node:vm');
 const path = require('node:path');
 const core = require('../site-core.js');
+const root = path.join(__dirname, '..');
+const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+const wikiScripts = [...html.matchAll(/<script\s+src="(wiki\/[^"]+\.js)"\s+defer><\/script>/g)].map(match => match[1]);
 const context = { window: {} };
-vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../content.js'), 'utf8'), context);
+for (const script of ['content.js', ...wikiScripts]) {
+  vm.runInNewContext(fs.readFileSync(path.join(root, script), 'utf8'), context);
+}
 const data = JSON.parse(JSON.stringify(context.window.SITE_CONTENT));
 
-test('existing six Wiki routes resolve without changing their content', () => {
+test('all split Wiki files are loaded by index.html', () => {
+  assert.ok(wikiScripts.includes('wiki/register.js'));
+  const diskFiles = [];
+  const walk = dir => {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) walk(full);
+      else if (entry.name.endsWith('.js')) diskFiles.push(path.relative(root, full).replace(/\\/g, '/'));
+    }
+  };
+  walk(path.join(root, 'wiki'));
+  assert.deepEqual([...wikiScripts].sort(), diskFiles.sort());
+});
+
+test('existing Wiki routes resolve without changing their content', () => {
   for (const project of data.projects) {
     for (const article of project.pages) {
       const resolved = core.resolveWiki(data, core.parseRoute(core.wikiHref(project, article)));

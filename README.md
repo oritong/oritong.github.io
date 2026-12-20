@@ -24,7 +24,8 @@ node scripts/serve.cjs
 ## 文件职责
 
 - `index.html`：语义化外壳、导航、搜索、页脚、外观设置。
-- `content.js`：个人资料、项目、文档、资源和图库数据。
+- `content.js`：个人资料、项目元信息、资源和图库数据。
+- `wiki/`：按「项目 ID / 文章 ID」拆分存放的 Wiki 文档脚本（含 `wiki/register.js` 注册器与 `wiki/README.md` 说明）。
 - `site-core.js`：无 DOM 的路由、文档解析、项目集合和搜索索引。
 - `app.js`：页面模板、交互、元信息、键盘与焦点管理。
 - `styles.css`：语义化 Token、共用组件、响应式与打印样式。
@@ -35,7 +36,7 @@ node scripts/serve.cjs
 
 ## 修改内容
 
-内容集中维护在 `content.js`：
+内容主要维护在 `content.js`，Wiki 文章按项目拆分存放在 `wiki/`：
 
 - `profile`：姓名、身份、头像、介绍、外部主页、群号。不要添加尚未确认的个人信息。
 - `home.featuredProjects`：首页精选项目 ID，目前只选钻石大陆加豪版。它是编辑选择，不是按日期推测的“最新项目”。
@@ -50,16 +51,18 @@ node scripts/serve.cjs
 
 ### Wiki 内容
 
+每篇 Wiki 文档单独存放在 `wiki/<projectId>/<pageId>.js` 中，通过 `wiki/register.js` 提供的 `window.registerWikiPage(projectId, page)` 注册到对应项目，并在 `index.html` 中按期望顺序引入。详见 [wiki/README.md](wiki/README.md)。
+
 保留兼容格式：
 
 ```js
-{
+window.registerWikiPage("your-project-id", {
   id: "your-page-id",
   title: "文章标题",
   section: "01",
   description: "可选的文章摘要",
   body: ["第一段正文", "第二段正文"]
-}
+});
 ```
 
 - `id` 必须在项目内唯一并保持稳定。第一篇文章是项目默认文档，不强制要求 `overview`。
