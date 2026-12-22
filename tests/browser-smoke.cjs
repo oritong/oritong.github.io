@@ -71,34 +71,44 @@ const widths = [320, 360, 390, 639, 640, 760, 761, 959, 960, 1100, 1440];
     await page.reload({ waitUntil: 'domcontentloaded' });
     check('refresh stays in the same session', await siteReady(page));
 
-    const wikiTab = await context.newPage();
-    const section = '#/wiki/diamond-continent-plus/translation-method?section=client-scripts';
-    await wikiTab.setViewportSize({ width: 390, height: 844 });
-    await wikiTab.goto(base + '/' + section);
-    check('independent tab gets its own entry', await wikiTab.locator('#lobby').count() === 1);
-    await wikiTab.locator('#pause').click();
-    await wikiTab.waitForTimeout(1700);
-    check('pause holds automatic entry', await wikiTab.locator('#pause').getAttribute('aria-pressed') === 'true' && await wikiTab.locator('body').getAttribute('data-phase') === 'wait');
+    const homeTab = await context.newPage();
+    await homeTab.setViewportSize({ width: 390, height: 844 });
+    await homeTab.goto(base + '/#/home');
+    check('independent home tab gets its own entry', await homeTab.locator('#lobby').count() === 1);
+    await homeTab.locator('#pause').click();
+    await homeTab.waitForTimeout(1700);
+    check('pause holds automatic entry', await homeTab.locator('#pause').getAttribute('aria-pressed') === 'true' && await homeTab.locator('body').getAttribute('data-phase') === 'wait');
     for (const [width, height] of [[360, 480], [540, 720], [720, 720], [390, 844]]) {
-      await wikiTab.setViewportSize({ width, height });
-      const controlsClear = await wikiTab.locator('#lobby').evaluate(lobby => {
+      await homeTab.setViewportSize({ width, height });
+      const controlsClear = await homeTab.locator('#lobby').evaluate(lobby => {
         const bounds = selector => lobby.querySelector(selector).getBoundingClientRect();
         return bounds('.file').bottom <= Math.min(bounds('#pause').top, bounds('#skip-entry').top);
       });
       check('entry controls clear of profile at ' + width + 'x' + height, controlsClear);
     }
-    await wikiTab.locator('#skip-entry').click();
+    await homeTab.locator('#skip-entry').click();
+    check('skip restores the home page', await siteReady(homeTab) && await homeTab.locator('#home-title').count() === 1);
+    await homeTab.reload();
+    check('skipping counts as a visit', await siteReady(homeTab));
+    await homeTab.close();
+
+    const wikiTab = await context.newPage();
+    const section = '#/wiki/diamond-continent-plus/translation-method?section=client-scripts';
+    await wikiTab.setViewportSize({ width: 390, height: 844 });
+    await wikiTab.goto(base + '/' + section);
     await wikiTab.waitForFunction(() => document.activeElement.id === 'client-scripts');
-    check('skip restores the requested Wiki section', wikiTab.url().endsWith(section) && await siteReady(wikiTab));
-    await wikiTab.reload();
-    check('skipping counts as a visit', await siteReady(wikiTab));
+    check('wiki deep link skips entry and focuses section', wikiTab.url().endsWith(section) && await siteReady(wikiTab));
+    await wikiTab.goto(base + '/#/home');
+    await wikiTab.waitForFunction(() => location.hash === '#/home');
+    await wikiTab.reload({ waitUntil: 'domcontentloaded' });
+    check('subpage visit does not consume home entry', await wikiTab.locator('#lobby').count() === 1);
+    await wikiTab.reload({ waitUntil: 'domcontentloaded' });
+    check('mid-entry refresh on home does not replay', await siteReady(wikiTab) && await wikiTab.locator('#home-title').count() === 1);
     await wikiTab.close();
 
     const projectTab = await context.newPage();
     await projectTab.goto(base + '/#/projects/choco-mocha', { waitUntil: 'domcontentloaded' });
-    check('project deep link starts with entry', await projectTab.locator('#lobby').count() === 1);
-    await projectTab.reload({ waitUntil: 'domcontentloaded' });
-    check('mid-entry refresh preserves the project without replay', await siteReady(projectTab) && await projectTab.locator('h1').textContent() === 'Choco Mocha');
+    check('project deep link skips entry', await siteReady(projectTab) && await projectTab.locator('h1').textContent() === 'Choco Mocha');
     await projectTab.close();
 
     const quietTab = await context.newPage();

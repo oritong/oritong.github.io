@@ -5,6 +5,17 @@
   if (!preview) {
     // The standalone preview embeds the site as its screen.
     if (window !== window.top && new URLSearchParams(location.search).get('entry') === 'off') return;
+    // Only play the entry animation when landing on the home page, not on subpages.
+    const isHomeRoute = (() => {
+      try {
+        const [path] = location.hash.replace(/^#[/]?/, '').split('?');
+        const parts = path.split('/').filter(Boolean).map(decodeURIComponent);
+        return parts.length === 0 || (parts.length === 1 && parts[0] === 'home');
+      } catch {
+        return false;
+      }
+    })();
+    if (!isHomeRoute) return;
     try {
       const key = 'oritong-entry';
       if (sessionStorage.getItem(key)) return;
